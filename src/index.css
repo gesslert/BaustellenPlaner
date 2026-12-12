@@ -1,0 +1,43 @@
+@import 'tailwindcss';
+
+/* Dunkelmodus per Klasse .dark auf <html> (gesetzt von src/ui/thema.ts) */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-brand: #ea580c;
+  --color-brand-dark: #c2410c;
+  --color-urlaub: #15803d;
+  --color-schule: #1d4ed8;
+  --color-krank: #b91c1c;
+}
+
+html.dark {
+  color-scheme: dark; /* dunkle Datumsauswahl, Checkboxen, Scrollbalken */
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  @apply bg-slate-100 text-slate-900 antialiased dark:bg-slate-900 dark:text-slate-100;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior-y: none;
+}
+
+.safe-bottom {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+.safe-top {
+  padding-top: env(safe-area-inset-top);
+}
+
+input,
+select,
+textarea {
+  font-size: 16px; /* verhindert Zoom auf iOS */
+}
